@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facet — Designed in glass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="gl-canvas" aria-hidden="true"></canvas>
+
+    <!-- Transparent DOM text & hit-area layer mapped via homography matrix3d -->
+    <div id="dom-stage" aria-label="Facet Hero">
+      <div id="nav-overlay" class="dom-slab">
+        <div class="nav-inner">
+          <a href="#top" class="brand-hit" data-action="home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Facet</span>
+          </a>
+          <nav class="nav-links" aria-label="Primary">
+            <button type="button" class="nav-btn" data-panel="studio">Studio</button>
+            <button type="button" class="nav-btn" data-panel="materials">Materials</button>
+            <button type="button" class="nav-btn" data-panel="pricing">Pricing</button>
+          </nav>
+          <button type="button" class="nav-btn nav-signin" data-panel="signin">Sign in</button>
+        </div>
+      </div>
+
+      <div id="panel-overlay" class="dom-slab">
+        <div class="panel-inner">
+          <p class="eyebrow">REAL-TIME MATERIAL STUDIO</p>
+          <h1 class="headline">Designed<br />in glass.</h1>
+          <p class="subhead">
+            Author dispersion, transmission, and refraction in the browser. Live<br />
+            previews, real materials.
+          </p>
+          <div class="cta-row">
+            <button type="button" id="btn-open-studio" class="pill-btn" data-panel="studio">
+              Open studio
+            </button>
+            <button type="button" id="btn-read-paper" class="text-link">
+              Read paper →
+            </button>
+          </div>
+          <div class="panel-footer">
+            <span>© Facet Lab</span>
+            <span>KHR_materials_dispersion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second view: Five Terms definitions -->
+    <section id="paper-view" aria-hidden="true">
+      <button type="button" id="btn-back-sliver" aria-label="Back to hero">
+        ← Back
+      </button>
+      <div class="paper-col">
+        <h2 class="paper-title">Real-time glass, in five terms.</h2>
+        <p class="paper-item">
+          <strong>Iridescence</strong> — Thin-film interference at the surface that shifts hue from green to violet as the viewing angle grazes the glass.
+        </p>
+        <p class="paper-item">
+          <strong>Index of refraction</strong> — The ratio that governs how sharply light bends when entering the medium and how strongly edges catch studio reflections.
+        </p>
+        <p class="paper-item">
+          <strong>Dispersion</strong> — Wavelength-dependent refraction that splits white highlights into subtle prismatic fringes along thick bevels.
+        </p>
+        <p class="paper-item">
+          <strong>Transmission</strong> — Energy passing through the volume rather than reflecting off it, balanced against dark smoked absorption.
+        </p>
+        <p class="paper-item">
+          <strong>Roughness</strong> — Micro-surface scatter that softens specular highlights into broad studio gradients across the face.
+        </p>
+      </div>
+    </section>
+
+    <!-- Static fallback when WebGL is unavailable or prefers-reduced-motion -->
+    <main id="static-fallback" hidden>
+      <div class="static-wrap">
+        <header class="static-nav">
+          <div class="brand-hit">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Facet</span>
+          </div>
+          <nav class="nav-links">
+            <button type="button" class="nav-btn" data-panel="studio">Studio</button>
+            <button type="button" class="nav-btn" data-panel="materials">Materials</button>
+            <button type="button" class="nav-btn" data-panel="pricing">Pricing</button>
+          </nav>
+          <button type="button" class="nav-btn" data-panel="signin">Sign in</button>
+        </header>
+        <section class="static-panel">
+          <p class="eyebrow">REAL-TIME MATERIAL STUDIO</p>
+          <h1 class="headline">Designed<br />in glass.</h1>
+          <p class="subhead">
+            Author dispersion, transmission, and refraction in the browser. Live<br />
+            previews, real materials.
+          </p>
+          <div class="cta-row">
+            <button type="button" class="pill-btn" data-panel="studio">Open studio</button>
+            <button type="button" id="btn-read-paper-static" class="text-link">Read paper →</button>
+          </div>
+          <div class="panel-footer">
+            <span>© Facet Lab</span>
+            <span>KHR_materials_dispersion</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Backend-ready drawer/modal for Studio, Materials, Pricing, Sign in -->
+    <div id="backend-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-heading">Facet</h2>
+          <button type="button" id="modal-close" class="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
